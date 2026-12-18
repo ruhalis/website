@@ -15,17 +15,17 @@
   --flat8: auto, auto, auto, auto, auto, auto, auto, auto;
   --at8: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
   --mix: overlay, overlay, overlay, normal, normal, normal, normal, normal, normal, normal, normal;
-  --haze: rgba(150, 160, 196, .2);       /* the grey-violet of the far haze */
-  --pale: rgba(132, 176, 222, .2);       /* lighter sky */
-  --deep: rgba(18, 42, 92, .26);         /* deeper sky */
+  --haze: rgba(150, 160, 196, .1);       /* the grey-violet of the far haze */
+  --pale: rgba(132, 176, 222, .1);       /* lighter sky */
+  --deep: rgba(18, 42, 92, .13);         /* deeper sky */
   --patches:
     radial-gradient(60vw 34rem at 82% 3%, var(--deep), transparent 70%),
     radial-gradient(70vw 40rem at 12% 14%, var(--pale), transparent 70%),
     radial-gradient(80vw 46rem at 88% 30%, var(--haze), transparent 70%),
     radial-gradient(64vw 38rem at 6% 47%, var(--deep), transparent 70%),
     radial-gradient(76vw 44rem at 70% 62%, var(--pale), transparent 70%),
-    radial-gradient(70vw 40rem at 18% 80%, var(--haze), transparent 70%),
-    radial-gradient(60vw 36rem at 90% 92%, var(--pale), transparent 70%);
+    radial-gradient(70vw 40rem at 18% 74%, var(--haze), transparent 70%),
+    radial-gradient(1px 1px at 0 0, transparent, transparent);   /* (a spare, so the lists below stay eight long) */
 }
 body {
   background-image: var(--paint), var(--patches), linear-gradient(to bottom, var(--night), var(--dusk) 78%, var(--dusk));
