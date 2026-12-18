@@ -128,7 +128,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 
 .hero__art {
   position: absolute;
-  top: 0;
+  top: 4.5rem;                  /* the rider sits lower, so the halo clears the top line */
   right: 0;
   bottom: 0;
   width: 66.6667%;
