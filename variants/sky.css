@@ -10,10 +10,6 @@
 }
 body { background: linear-gradient(to bottom, var(--night), var(--dusk) 60%, var(--dusk)); }
 .credit { color: #dfe6ee; }
-/* plates sit on a sand mat, like prints laid on the ground of the picture */
-.plate { padding: .6rem; border: 0; background: #e6d9bf; }
-.plate__cap { color: #3b3528; margin-top: .5rem; }
-.plate__fig { color: #1b2238; }
 .play circle { fill: rgba(42, 84, 138, .45); }
 .foot::before { background: var(--sky); }
 @media (min-width: 1280px) { .foot::before { display: none; } }

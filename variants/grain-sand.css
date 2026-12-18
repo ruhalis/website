@@ -1,7 +1,28 @@
-/* the Sand variant has two grounds: the hero's sky and the sand under the horizon */
-body { background-image: var(--grain), linear-gradient(var(--sand), var(--sand)); }
+/* the Sand variant has two grounds, the hero's sky and the sand under the horizon; both are painted,
+   and the sand takes the warm colours of the picture's plain and far hills */
+body {
+  --haze: rgba(176, 148, 138, .2);       /* the rose-grey of the far hills */
+  --pale: rgba(255, 248, 232, .32);      /* lit sand */
+  --deep: rgba(174, 150, 115, .22);      /* the plain */
+  background-image: var(--paint), var(--patches), linear-gradient(var(--sand), var(--sand));
+}
+.hero, main > .projects::before {
+  background-size: var(--paint-size), auto, auto, auto;
+  background-position: var(--paint-pos), 0 0, 0 0, 0 0;
+  background-blend-mode: overlay, overlay, overlay, normal, normal, normal;
+}
 .hero {
-  background-image: var(--grain), linear-gradient(to bottom, var(--night), var(--dusk));
-  background-size: 1200px 600px, auto;
-  background-blend-mode: overlay, normal;
+  background-image: var(--paint),
+    radial-gradient(60vw 30rem at 85% 10%, rgba(18, 42, 92, .26), transparent 70%),
+    radial-gradient(70vw 30rem at 10% 70%, rgba(150, 160, 196, .2), transparent 70%),
+    linear-gradient(to bottom, var(--night), var(--dusk));
+}
+main > .projects::before {
+  background-image: var(--paint), linear-gradient(to bottom, var(--dusk), #6f8cab 30%, #b9a79a 62%, #d6c5aa 80%, var(--sand));
+}
+@media (max-width: 1279.98px) { .foot::before { background-image: var(--paint), linear-gradient(var(--sky), var(--sky)); } }
+/* sand cannot run into sky: here the picture keeps its clean top edge */
+@media (min-width: 1280px) {
+  .foot { background: var(--sky); }
+  .foot__art { -webkit-mask-image: none; mask-image: none; }
 }
