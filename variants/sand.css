@@ -1,0 +1,55 @@
+/* Variant A, "Sand": the page is the painting's composition. Sky over the hero, a horizon,
+   then pale sand with ink the navy of Bonaparte's coat. Loaded after site.css. */
+:root {
+  --night: #264d80;              /* the hero's sky, top */
+  --dusk: #3d6c9c;               /* and at the horizon */
+  --sand: #ece2cf;
+  --sand-deep: #e0d3ba;
+  --coat: #1b2238;               /* ink on sand: 13:1 */
+  --stone: #5a5142;              /* quiet text on sand: 6.2:1 */
+  --blue: #27578c;               /* line work on sand: 5.6:1 */
+  --gold: #f3dca6;               /* the halo and play rings, sand-coloured */
+  --rule-sand: rgba(27, 34, 56, .2);
+  color-scheme: light;
+}
+html { background: var(--sand); }
+body { background: var(--sand); color: var(--coat); }
+
+/* the hero keeps the sky; under it the horizon: haze, the far hills, then sand */
+.hero { background: linear-gradient(to bottom, var(--night), var(--dusk)); }
+.top a { color: #e6ecf4; }
+.hero__intro { color: #fff; }
+.hero a { color: #fff; }
+.credit { color: #dfe7f1; }
+.projects { position: relative; }
+main > .projects::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  height: clamp(4rem, 9vw, 8rem);
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, var(--dusk), #6f8cab 30%, #b9a79a 62%, #d6c5aa 80%, var(--sand));
+}
+.projects { padding-top: calc(clamp(4rem, 9vw, 8rem) + 1.5rem); }
+
+a { color: var(--coat); text-decoration-color: var(--blue); }
+a:hover { color: #000; text-decoration-color: var(--coat); }
+:focus-visible { outline-color: var(--blue); }
+.hero :focus-visible, .plate :focus-visible { outline-color: var(--gold); }
+.quiet, .label, .plate__cap, .work__text { color: var(--stone); }
+.hero .label { color: #fff; }
+.projects__head, .plate, .experience li { border-color: var(--rule-sand); }
+.columns { column-rule-color: var(--rule-sand); }
+.projects__head h2, .work__title, .work__text .lede, .statement, .experience b, .band h2.label { color: var(--coat); }
+.plate__fig { color: var(--blue); }
+.band { background-image: linear-gradient(var(--rule-sand), var(--rule-sand)); }
+.contact li, .contact li:first-child { border-color: var(--rule-sand); }
+.skip { background: var(--sand); color: var(--coat); }
+
+/* the painting hangs at the end of the page with a clean top edge; its own sky carries the text */
+.foot { margin-top: 0; background: var(--sky); border-top: 1px solid var(--coat); }
+.foot::before { background: var(--sky); }
+@media (min-width: 1280px) { .foot::before { display: none; } }
+@media (max-width: 759.98px) { .foot__base { background: var(--coat); color: #d9d3c5; } }
