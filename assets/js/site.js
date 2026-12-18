@@ -1,7 +1,8 @@
-/* baikurazov.com — "Gold halo"
-   Each clip waits as a dark still with a small gold ring over it; pressing the
-   ring lifts the still and the footage comes up out of the black. One clip
-   plays at a time. Without this script every clip is a plain <video controls>. */
+/* baikurazov.com — "Painted sky"
+   One screen and a list of seven. Each clip waits as a still with a ring over it;
+   pressing the ring lifts the still and the footage comes up. The list picks which
+   project is on the screen, and when a clip ends the next one starts. Without this
+   script the seven projects follow each other, each a plain <video controls>. */
 (function () {
   'use strict';
 
@@ -28,6 +29,11 @@
     this.button.setAttribute('aria-label', 'Play ' + this.name + ', ' + this.total);
     work.querySelector('.plate__screen').appendChild(this.button);
     this.resetting = false;
+    this.onended = null;                     /* set by the viewer: what follows this clip */
+    /* the two short loops play twice, then give way to the next clip like the others */
+    this.turns = this.video.loop ? 2 : 1;
+    this.video.loop = false;
+    this.left = this.turns;
     this.idle();
 
     this.button.addEventListener('click', function () { self.start(); });
@@ -44,7 +50,11 @@
         self.time.textContent = clock(self.video.currentTime) + ' / ' + self.total;
       }
     });
-    this.video.addEventListener('ended', function () { self.reset(); });
+    this.video.addEventListener('ended', function () {
+      if (--self.left > 0) { self.video.play(); return; }
+      self.reset();
+      if (self.onended) self.onended();
+    });
     this.video.addEventListener('error', function () { self.fail(); }, true);
   }
 
@@ -55,6 +65,7 @@
     this.video.controls = false;
     this.video.tabIndex = -1;
     this.button.hidden = false;
+    this.left = this.turns;
     this.time.textContent = this.total;
   };
 
@@ -70,6 +81,8 @@
     if (started && started.catch) {
       started.catch(function (error) {
         if (error && error.name === 'AbortError') return;
+        /* the browser wants a tap for this one (a clip with sound started by the script): wait with the ring */
+        if (error && error.name === 'NotAllowedError') { self.idle(); return; }
         self.fail();
       });
     }
@@ -96,4 +109,79 @@
   document.querySelectorAll('[data-feed]').forEach(function (work) {
     feeds.push(new Feed(work));
   });
+
+  /* ---------- the viewer: the list picks which project is on the screen ---------- */
+  var picks = [].slice.call(document.querySelectorAll('[data-pick]'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  var stage = document.querySelector('.stage');
+
+  function feedOf(panel) {
+    return feeds.filter(function (f) { return panel.contains(f.work); })[0];
+  }
+
+  function show(id, focus) {
+    var found = panels.some(function (p) { return p.id === id; });
+    if (!found) return false;
+    panels.forEach(function (p) {
+      var on = p.id === id;
+      if (!on) { var f = feedOf(p); if (f) f.reset(); }
+      p.classList.toggle('is-on', on);
+    });
+    picks.forEach(function (a) {
+      if (a.dataset.pick === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    if (focus) {
+      var play = document.querySelector('#' + id + ' .play');
+      if (play && !play.hidden) play.focus({ preventScroll: true });
+    }
+    return true;
+  }
+
+  /* on a phone the list is under the screen: bring the screen back into view */
+  function toStage() {
+    var box = stage.getBoundingClientRect();
+    if (box.top < 56 || box.top > window.innerHeight * 0.5) {
+      window.scrollTo({ top: window.scrollY + box.top - 64, behavior: 'smooth' });
+    }
+  }
+
+  if (picks.length && panels.length) {
+    picks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        show(a.dataset.pick, e.detail === 0);          /* keyboard: move focus to the play ring */
+        history.replaceState(null, '', '#' + a.dataset.pick);
+        toStage();
+      });
+    });
+
+    /* when a clip ends, the next project takes the screen and starts; the last one just stops */
+    panels.forEach(function (panel, i) {
+      var feed = feedOf(panel), next = panels[i + 1];
+      if (!feed || !next) return;
+      feed.onended = function () {
+        if (!panel.classList.contains('is-on')) return;
+        show(next.id);
+        history.replaceState(null, '', '#' + next.id);
+        var f = feedOf(next);
+        if (f) f.start();
+      };
+    });
+
+    /* links from the footer, or a shared address like …/#go2 */
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (id && show(id)) document.getElementById('projects').scrollIntoView();
+    });
+    if (!show(location.hash.slice(1))) show(panels[0].id);
+  }
+
+  /* the top line is clear over the painting and gets a backing once the hero has gone by */
+  var top = document.querySelector('.top'), hero = document.querySelector('.hero');
+  if (top && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      top.classList.toggle('is-stuck', !entries[0].isIntersecting);
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+  }
 })();

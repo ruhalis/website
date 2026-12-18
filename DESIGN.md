@@ -1,4 +1,27 @@
-# Design 13j: gold details
+# Design 14: painted sky, one screen
+
+The whole page is the daylight sky of Gérôme's "Bonaparte Before the Sphinx" and runs into the
+footer picture with no line. Both paintings are untouched.
+
+- Ground: --night #2a548a at the top to --dusk #3a6796 (= --sky, the picture's top edge). Over it,
+  the painted ground: assets/img/sky-grain.webp (canvas weave, faint), sky-mottle-a/b.webp (soft
+  colour blotches cut from two parts of the sky, drawn at different sizes so their repeats never
+  line up), and six very large radial patches placed once down the page, none near the foot. The
+  tiles are neutral grey, laid with background-blend-mode: overlay. The footer has no field of its
+  own; the picture is masked in over its top 13 to 16 per cent.
+- Ink: sand white #fbf4e3, quiet text #f1ead9. Details (halo, play rings, underlines, numbers,
+  buttons) are the Sphinx's lit ochre, --gold #f0cf8c; text on a gold button is --coat #1b2238.
+- Projects are a viewer: a list of seven rows (still, name, one-line result, length) and one screen.
+  A row puts its project on the screen; when a clip ends the next one starts (the two short loops
+  play twice first; a browser that refuses to start a clip with sound leaves it waiting with the
+  ring). Under 900px the screen comes first and the list sits under it. Without the script the
+  seven follow each other.
+- Text is short on purpose: one lede and at most one more sentence per project, a one-sentence
+  About with the CV button, Contact. Experience is not on the page; it is in the CV.
+- The top line is sticky and gets a pane of sky once the hero has gone by.
+- The Go2 clip's baked-in side bars are recoloured to the sky (about #2c5b93); the poster matches.
+
+## Previous: design 13j, gold details
 
 Variant: design 13i with the Saxe line work turned gold, --gold #dcb667 (7.9:1 on --night, 5:1
 on --dusk): the halo round the rider's head, the play rings, link underlines, focus outlines,
