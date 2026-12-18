@@ -1,0 +1,9 @@
+/* Painted ground: the brushwork and canvas weave of Gérôme's sky (assets/img/sky-grain.webp, a
+   neutral-grey tile cut from the scan) laid over the page's colour. Loaded after site.css and
+   after a variant sheet, if any; the colours under it stay whatever that sheet set. */
+:root { --grain: url("../assets/img/sky-grain.webp"); }
+body {
+  background-image: var(--grain), linear-gradient(to bottom, var(--night), var(--dusk) 78%, var(--dusk));
+  background-size: 1200px 600px, auto;
+  background-blend-mode: overlay, normal;
+}

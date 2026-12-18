@@ -1,0 +1,7 @@
+/* the Sand variant has two grounds: the hero's sky and the sand under the horizon */
+body { background-image: var(--grain), linear-gradient(var(--sand), var(--sand)); }
+.hero {
+  background-image: var(--grain), linear-gradient(to bottom, var(--night), var(--dusk));
+  background-size: 1200px 600px, auto;
+  background-blend-mode: overlay, normal;
+}
