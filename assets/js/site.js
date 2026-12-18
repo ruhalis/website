@@ -1,5 +1,5 @@
-/* baikurazov.com — "Saxe halo"
-   Each clip waits as a dark still with a small Saxe-blue ring over it; pressing the
+/* baikurazov.com — "Gold halo"
+   Each clip waits as a dark still with a small gold ring over it; pressing the
    ring lifts the still and the footage comes up out of the black. One clip
    plays at a time. Without this script every clip is a plain <video controls>. */
 (function () {

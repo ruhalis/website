@@ -1,7 +1,8 @@
-/* baikurazov.com — "Saxe halo"
-   Pure black. The rider from David's painting, dark greyscale, dissolves into it;
-   one thin Saxe-blue ring around his head. The six projects follow at once as two
-   columns of plates. One dark navy band carries About and Contact. */
+/* baikurazov.com — "Gold halo", in the sky
+   The whole page is one sky: deep navy at the top, lightening down to the painted sky of
+   Gérôme's Sphinx at the foot. The rider from David's painting, greyscale, comes out of the
+   blue with one thin gold ring around his head; the projects follow as two columns of
+   plates, then About, Experience and Contact. Text is off-white; gold is for the details: rings, underlines, plate numbers. */
 
 @font-face {
   font-family: "Bodoni Moda";
@@ -19,14 +20,15 @@
 }
 
 :root {
-  --black: #000;
-  --navy: #15284d;               /* the one colour band (was burgundy #5a1828) */
-  --saxe: #9bbdf0;               /* accent: rings, underlines, focus, name, headings, captions (10.9:1 on black, 7.6:1 on the band) */
-  --ink: #f8f5ef;                /* 19:1 on black */
-  --mute: #bdb5a8;               /* 10:1 on black, 6.5:1 on the band */
-  --rule: rgba(170, 162, 148, .32);
-  --sky: #40658b;                /* top edge of the footer painting, printed by tools/sky-foot.py */
-  --sky-mute: #e3e8ef;           /* quiet text on the sky */
+  --black: #000;                 /* behind the videos, and the fade under the credits */
+  --night: #13254a;              /* the page's field at the top */
+  --dusk: #264574;               /* and at the bottom, where the footer takes over */
+  --gold: #dcb667;               /* details only: the halo, play rings, link underlines, focus, plate numbers (5:1 on --dusk, 7.9:1 on --night) */
+  --ink: #f8f5ef;                /* 14:1 on --night, 8.9:1 on --dusk */
+  --mute: #c7ccd8;               /* cool grey: 9.5:1 on --night, 6:1 on --dusk */
+  --rule: rgba(199, 204, 216, .26);
+  --sky: #3a6796;                /* top edge of the footer painting, printed by tools/sky-foot.py */
+  --sky-mute: #f0f2f5;           /* quiet text on the sky: 4.8:1 or better down to where the text ends */
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -38,7 +40,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: var(--black);
+  background: var(--night);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -47,7 +49,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--black);
+  /* flat --dusk for the last fifth, so the footer always starts from that colour */
+  background: linear-gradient(to bottom, var(--night), var(--dusk) 78%, var(--dusk));
   color: var(--ink);
   font: 300 0.9375rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -61,14 +64,14 @@ ol, ul { padding: 0; list-style: none; }
 a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--saxe);
+  text-decoration-color: var(--gold);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.35em;
   transition: color .3s, text-decoration-color .3s;
 }
 a:hover { color: #fff; text-decoration-color: var(--ink); }
 
-:focus-visible { outline: 1px solid var(--saxe); outline-offset: 4px; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
 .quiet { color: var(--mute); }
 
@@ -86,7 +89,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   top: -4rem;
   z-index: 10;
   padding: .5rem .75rem;
-  background: var(--black);
+  background: var(--night);
   color: var(--ink);
 }
 .skip:focus { top: 1rem; }
@@ -130,16 +133,18 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   bottom: 0;
   width: 66.6667%;
   pointer-events: none;
-  /* the plate keeps dissolving into the black below it */
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent);
 }
+/* blend and mask are on the picture, not the wrapper, so the gold ring over it keeps its colour */
 .hero__art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;       /* = the SVG's xMidYMin slice */
-  filter: brightness(1.6) contrast(1.05);   /* lift the rider; black stays black */
+  mix-blend-mode: screen;       /* the plate is greyscale on black: screened, its black is the sky */
+  /* the plate keeps dissolving into the field below it */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  filter: brightness(1.6) contrast(1.05);   /* lift the rider; black stays black, so it stays clear */
 }
 
 .halo {
@@ -151,7 +156,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 }
 .halo circle {
   fill: none;
-  stroke: var(--saxe);
+  stroke: var(--gold);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -172,13 +177,13 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 .hero__name {
   font: 400 clamp(3.4rem, 8.2vw, 8rem)/0.92 var(--serif);
   letter-spacing: -0.012em;
-  color: var(--saxe);
+  color: var(--ink);
   margin-bottom: 1.75rem;
 }
 .hero__name span { display: block; }
 .hero__name span + span { padding-left: 0.72em; }
 
-.hero__role { margin-bottom: .6rem; color: var(--saxe); }
+.hero__role { margin-bottom: .6rem; color: var(--ink); }
 .hero__intro { max-width: 24rem; color: var(--mute); margin-bottom: 1.4rem; }
 .hero__go { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; }
 
@@ -189,7 +194,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   bottom: 1.25rem;
   font-size: 0.625rem;
   letter-spacing: 0.12em;
-  color: #857e73;               /* 5.2:1 on black */
+  color: #9aa6bd;               /* 6:1 on --night */
   text-transform: none;
 }
 
@@ -210,7 +215,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 }
 .projects__head h2 {
   font: 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--sans);
-  color: var(--saxe);
+  color: var(--ink);
 }
 .projects__head .label { letter-spacing: .08em; text-transform: none; }
 
@@ -230,7 +235,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 .work--wide .work__text { max-width: 40rem; }
 .work__title {
   font: 300 1.3rem/1.2 var(--sans);
-  color: var(--saxe);
+  color: var(--ink);
   margin-bottom: .8rem;
 }
 
@@ -260,9 +265,9 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   margin-top: .6rem;
   font: 400 .72rem/1.5 var(--mono);
   letter-spacing: .04em;
-  color: var(--saxe);
+  color: var(--mute);
 }
-.plate__fig { margin-right: auto; }
+.plate__fig { margin-right: auto; color: var(--gold); }
 .plate__note { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* with the script: the dark still lies over the video until play is pressed,
@@ -289,13 +294,13 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   border: 0;
   background: transparent;
   cursor: pointer;
-  color: var(--saxe);
+  color: var(--gold);
   display: grid;
   place-items: center;
 }
 .play svg { width: 2.75rem; height: 2.75rem; overflow: visible; }
 .play circle {
-  fill: none;
+  fill: rgba(19, 37, 74, .42);   /* a little night blue behind the gold, for the pale stills */
   stroke: currentColor;
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
@@ -320,9 +325,9 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   padding-top: .12em;
 }
 
-/* ---------- the navy band: about, contact ---------- */
+/* ---------- about, experience, contact: on the same sky, under a hairline ---------- */
 .band {
-  background: var(--navy);
+  background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 2 * var(--side)) 1px no-repeat;
   margin-top: clamp(3rem, 8vh, 6rem);
   padding: clamp(3.5rem, 9vh, 6.5rem) var(--side);
   display: grid;
@@ -338,9 +343,7 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   margin-bottom: 1.25rem;
 }
 #about .quiet { margin-bottom: 1.5rem; }
-.band .quiet { color: #c7ccd8; }   /* cool grey on the navy: 9.0:1 */
-.band .label { color: #c7ccd8; }
-.band h2.label { color: var(--saxe); }   /* headings on the band: Saxe, 7.6:1 */
+.band h2.label { color: var(--ink); }
 
 /* experience: dates in the label column, like the contact list */
 .experience { list-style: none; margin: 0 0 1.5rem; padding: 0; }
@@ -363,55 +366,44 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   gap: 1rem;
   align-items: baseline;
   padding: .55rem 0;
-  border-bottom: 1px solid rgba(236, 231, 220, .12);
+  border-bottom: 1px solid rgba(199, 204, 216, .2);
 }
-.contact li:first-child { border-top: 1px solid rgba(236, 231, 220, .12); }
+.contact li:first-child { border-top: 1px solid rgba(199, 204, 216, .2); }
 .contact a { overflow-wrap: anywhere; }
 
-/* ---------- foot: the sky of Gérôme's painting, run up into the page ---------- */
+/* ---------- foot: the sky of Gérôme's painting carries the text; credits under the picture ---------- */
 .foot {
-  --lap: 8vw;                    /* how far the text lies over the top of the painting: clear sky there */
+  --lap: 8vw;                    /* how far the text block lies over the top of the painting: clear sky there */
   position: relative;
   display: grid;
-  margin-top: -1px;              /* lap the band, so a fractional pixel never shows black between them */
-  background: var(--sky);
+  margin-top: -1px;              /* lap the section above, so a fractional pixel never opens between them */
+  /* the page's colour for the first pixels, then the sky: a fractional top edge blends like with like */
+  background: linear-gradient(to bottom, var(--dusk) 4px, var(--sky) 4px);
   color: var(--ink);
 }
-/* the navy of the band above deepens into the painted sky */
+/* narrower than 1280px the text stands above the picture, on the page's blue running into the painted sky */
 .foot::before {
   content: "";
   grid-area: 1 / 1;
-  background: linear-gradient(to bottom, var(--navy), var(--sky) calc(100% - var(--lap)));
+  background: linear-gradient(to bottom, var(--dusk), var(--sky));   /* still turning as the picture fades in over its last 8vw */
 }
 .foot__sky {
   grid-area: 1 / 1;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 3rem clamp(2rem, 6vw, 6rem);
-  padding: clamp(2.5rem, 7vh, 5rem) var(--side) 1.5rem;
+  padding: clamp(2.5rem, 7vh, 5rem) var(--side) 2.5vw;
 }
-.foot__name { font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.05 var(--serif); letter-spacing: -0.01em; }
-.foot__intro { max-width: 25rem; margin-top: 1.1rem; color: var(--sky-mute); }
+.foot__name { font: 400 clamp(1.9rem, 2.6vw, 2.75rem)/1.05 var(--serif); letter-spacing: -0.01em; }
+.foot__intro { max-width: 23rem; margin-top: 1.1rem; color: var(--sky-mute); text-wrap: balance; }
 .foot__nav { display: flex; gap: clamp(2rem, 6vw, 6rem); }
-.foot__head { font: 400 1.125rem/1.2 var(--serif); margin-bottom: 1rem; }
-.foot__nav li + li { margin-top: .5rem; }
+.foot__head { font: 400 1.125rem/1.2 var(--serif); margin-bottom: .9rem; }
+.foot__nav li + li { margin-top: .4rem; }
 .foot__nav a { color: var(--sky-mute); text-decoration-color: transparent; }
 .foot__nav a:hover { color: #fff; text-decoration-color: currentColor; }
 .foot :focus-visible { outline-color: var(--ink); }
-.foot__base {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .5rem 2rem;
-  margin-top: clamp(.5rem, 3vh, 2rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(248, 245, 239, .34);
-  font: 400 .6875rem/1.7 var(--mono);
-}
-.foot__base > div { max-width: 62rem; }
 /* the top of the picture dissolves into the field, which is its own colour */
 .foot__art {
   grid-area: 2 / 1;
@@ -425,6 +417,47 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   margin-top: calc(-1 * var(--lap));
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%);
   mask-image: linear-gradient(to bottom, transparent, #000 13%);
+}
+/* credits: over the foreground at the foot of the picture, which sinks into black there */
+.foot__base {
+  grid-area: 2 / 1;
+  align-self: end;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .5rem 2rem;
+  padding: 4.5rem var(--side) 1.4rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .5) 45%, rgba(0, 0, 0, .84));
+  color: #ebe6dc;
+  font: 400 .6875rem/1.7 var(--mono);
+}
+.foot__base > div { max-width: 62rem; }
+
+/* wide screens: the picture starts where the page's blue ends and the text lies inside its sky, in the open
+   left half. Widths are in vw so the block keeps clear of the Sphinx (its head starts at 57%). */
+@media (min-width: 1280px) {
+  .foot::before {
+    grid-area: 2 / 1;
+    z-index: 2;
+    align-self: start;
+    height: calc(15vw + 2px);
+    margin-top: -2px;            /* starts above the picture, so its top edge never shows through */
+    pointer-events: none;
+    /* the page's blue thins out over the top of the painted sky */
+    background: linear-gradient(to bottom, var(--dusk), rgba(38, 69, 116, .62) 28%, rgba(38, 69, 116, .2) 64%, rgba(38, 69, 116, 0));
+  }
+  .foot__sky {
+    grid-area: 2 / 1;
+    align-self: start;
+    width: 57vw;
+    gap: 3vw;
+    padding: 4.5vw 0 0 var(--side);
+  }
+  .foot__nav { gap: 3vw; }
+  .foot__art { margin-top: 0; -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ---------- phones ---------- */
@@ -454,6 +487,8 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   .foot__nav { gap: 2rem; }
   .foot__nav > div { flex: 1; }
   .foot__nav > div:first-child { flex: 1.6; }   /* the project names are the long ones */
+  /* the picture is too small here to carry seven lines: the credits go under it, on the night blue */
+  .foot__base { grid-area: 3 / 1; padding: 1.25rem var(--side) 2rem; background: var(--night); color: var(--mute); }
 }
 
 @media (prefers-reduced-motion: reduce) {

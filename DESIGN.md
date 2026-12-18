@@ -1,14 +1,37 @@
-# Design 13h: the page ends in daylight
+# Design 13j: gold details
+
+Variant: design 13i with the Saxe line work turned gold, --gold #dcb667 (7.9:1 on --night, 5:1
+on --dusk): the halo round the rider's head, the play rings, link underlines, focus outlines,
+and the plate numbers ("Plate II."). Nothing else changes; text stays off-white and cool grey.
+
+## Previous: design 13i, one sky
+
+Variant: design 13h with the black gone. The whole page is the sky above the footer painting:
+the body is a gradient from --night #13254a at the top to --dusk #264574 (flat for the last
+fifth), and the footer runs from --dusk into the painted sky. What was Saxe text is off-white
+ink (the name, the role, "Projects", plate titles, section labels); plate captions and quiet
+text are the cool grey #c7ccd8 (9.5:1 on --night, 6:1 on --dusk). Saxe #9bbdf0 stays for line
+work only: the halo, the play rings, link underlines, focus. The navy band is no longer a band:
+About, Experience and Contact sit on the same sky under a hairline. The hero plate is still the
+greyscale-on-black render, screened onto the blue (mix-blend-mode: screen), so its black is the
+sky. Black remains behind the videos and in the fade under the footer credits. The Go2 clip has
+black side bars baked into part of its footage, which now show against the blue.
+
+## Previous: design 13h, the page ends in daylight
 
 Variant: design 13g with a new footer. Gérôme's "Bonaparte Before the Sphinx" (1886, public
-domain) fills the bottom of the page in colour, full width. Its sky runs up into the page as the
-footer's field: the navy band deepens into --sky #40658b, the colour of the painting's top edge,
-and the top 13% of the picture is masked out so there is no seam. On the sky: the name in Bodoni,
-the intro line, two link columns (the seven projects; About, Experience, Contact, CV), a rule,
-then the two painting credits and the copyright, which lie over the top 8vw of the picture.
-tools/sky-foot.py renders assets/img/foot-sphinx-{800,1600,2400}.webp with a graduated multiply
-(0.80 at the top edge, 1 at the horizon) so ink on the sky stays at 4.5:1 or better and the
-desert keeps its light, and prints the top-edge colour for --sky.
+domain) fills the bottom of the page in colour, full width, and the footer text lies inside it.
+From 1280px up the picture starts at the navy band, whose navy thins out over the top 15vw of the
+sky, and the text sits in the open left half of that sky, clear of the Sphinx (the block is 57vw
+wide; the head starts at 57%): the name in Bodoni, the intro line, two link columns (the seven
+projects; About, Experience, Contact, CV). The two painting credits and the copyright lie over
+the foreground at the foot of the picture, which fades to black there. Narrower than 1280px the
+text stands above the picture on a navy-to-sky gradient and laps its top 8vw, where the picture
+is masked in; on phones the credits go under the picture on black.
+tools/sky-foot.py renders assets/img/foot-sphinx-{800,1600,2400}.webp. It deepens the sky only
+(pixels bluer than red): 0.83 at the top edge, 0.66 from 26% to 38% of the height, back to 1 at
+50%, with a little saturation, so ink on the sky is 4.8:1 or better down to where the text ends
+and the Sphinx and the sand keep their light. It prints the top-edge colour, --sky #3a6796.
 
 ## Previous: design 13g, Saxe halo, all blue, posters in colour
 
