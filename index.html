@@ -31,9 +31,9 @@
         imagesrcset="assets/img/hero-halo-800.webp 800w, assets/img/hero-halo-1400.webp 1400w"
         imagesizes="(min-width: 760px) 66vw, 100vw">
   <!-- Bump ?v= on both files whenever either changes, so returning visitors do not mix old and new. -->
-  <link rel="stylesheet" href="assets/css/site.css?v=13">
+  <link rel="stylesheet" href="assets/css/site.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/site.js?v=9" defer></script>
+  <script src="assets/js/site.js?v=10" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -275,9 +275,49 @@
     </div>
   </main>
 
+  <!-- The page ends in daylight. Gérôme's sky runs up out of the painting and carries the
+       footer; the navy band above deepens into it. Image and --sky come from tools/sky-foot.py. -->
   <footer class="foot">
-    <p>“Napoleon Crossing the Alps”, Jacques-Louis David, 1801 (Château de Malmaison version). Public domain, rendered in dark greyscale.</p>
-    <p>© 2026 Arlan Baikurazov</p>
+    <div class="foot__sky">
+      <div class="foot__lead">
+        <p class="foot__name">Arlan Baikurazov</p>
+        <p class="foot__intro">I teach robots to understand a place, move through it, and do useful work for the people in it.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <div>
+          <h2 class="foot__head" id="foot-projects">Projects</h2>
+          <ul aria-labelledby="foot-projects">
+            <li><a href="#isaac-l2f">Isaac-L2F quadrotor</a></li>
+            <li><a href="#go2">Go2 building inspection</a></li>
+            <li><a href="#g1-phone">G1 control from a phone</a></li>
+            <li><a href="#g1-nav">G1 map-based navigation</a></li>
+            <li><a href="#g1-voice">G1 voice control</a></li>
+            <li><a href="#safety">Safety zone in Isaac Sim</a></li>
+            <li><a href="#pickup">Pick-up policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot__head" id="foot-page">Page</h2>
+          <ul aria-labelledby="foot-page">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="assets/Arlan-Baikurazov-CV.pdf" download>Download CV</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="foot__base">
+        <div>
+          <p>“Bonaparte Before the Sphinx”, Jean-Léon Gérôme, 1886 (Hearst Castle). Public domain, the sky deepened towards the top.</p>
+          <p>“Napoleon Crossing the Alps”, Jacques-Louis David, 1801 (Château de Malmaison version). Public domain, rendered in dark greyscale.</p>
+        </div>
+        <p>© 2026 Arlan Baikurazov</p>
+      </div>
+    </div>
+    <img class="foot__art" src="assets/img/foot-sphinx-1600.webp"
+         srcset="assets/img/foot-sphinx-800.webp 800w, assets/img/foot-sphinx-1600.webp 1600w, assets/img/foot-sphinx-2400.webp 2400w"
+         sizes="100vw" width="2400" height="1436" loading="lazy" decoding="async"
+         alt="Bonaparte on horseback, small at the left, looks across the sand at the great head of the Sphinx under a wide blue sky, from Jean-Léon Gérôme’s painting.">
   </footer>
 </body>
 </html>

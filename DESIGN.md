@@ -1,4 +1,16 @@
-# Design 13g: Saxe halo, all blue, posters in colour
+# Design 13h: the page ends in daylight
+
+Variant: design 13g with a new footer. Gérôme's "Bonaparte Before the Sphinx" (1886, public
+domain) fills the bottom of the page in colour, full width. Its sky runs up into the page as the
+footer's field: the navy band deepens into --sky #40658b, the colour of the painting's top edge,
+and the top 13% of the picture is masked out so there is no seam. On the sky: the name in Bodoni,
+the intro line, two link columns (the seven projects; About, Experience, Contact, CV), a rule,
+then the two painting credits and the copyright, which lie over the top 8vw of the picture.
+tools/sky-foot.py renders assets/img/foot-sphinx-{800,1600,2400}.webp with a graduated multiply
+(0.80 at the top edge, 1 at the horizon) so ink on the sky stays at 4.5:1 or better and the
+desert keeps its light, and prints the top-edge colour for --sky.
+
+## Previous: design 13g, Saxe halo, all blue, posters in colour
 
 Variant: design 13f with the burgundy gone and the posters lifted. The band is navy #15284d
 (was burgundy #5a1828); the "Projects" heading and the six plate titles are Saxe, so blue is

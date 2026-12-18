@@ -25,6 +25,8 @@
   --ink: #f8f5ef;                /* 19:1 on black */
   --mute: #bdb5a8;               /* 10:1 on black, 6.5:1 on the band */
   --rule: rgba(170, 162, 148, .32);
+  --sky: #40658b;                /* top edge of the footer painting, printed by tools/sky-foot.py */
+  --sky-mute: #e3e8ef;           /* quiet text on the sky */
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -366,15 +368,63 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
 .contact li:first-child { border-top: 1px solid rgba(236, 231, 220, .12); }
 .contact a { overflow-wrap: anywhere; }
 
-/* ---------- foot ---------- */
+/* ---------- foot: the sky of Gérôme's painting, run up into the page ---------- */
 .foot {
-  padding: 2rem var(--side) 2.5rem;
-  font: 400 .6875rem/1.7 var(--mono);
-  color: var(--mute);
+  --lap: 8vw;                    /* how far the text lies over the top of the painting: clear sky there */
+  position: relative;
+  display: grid;
+  margin-top: -1px;              /* lap the band, so a fractional pixel never shows black between them */
+  background: var(--sky);
+  color: var(--ink);
+}
+/* the navy of the band above deepens into the painted sky */
+.foot::before {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(to bottom, var(--navy), var(--sky) calc(100% - var(--lap)));
+}
+.foot__sky {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 7vh, 5rem) var(--side) 1.5rem;
+}
+.foot__name { font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.05 var(--serif); letter-spacing: -0.01em; }
+.foot__intro { max-width: 25rem; margin-top: 1.1rem; color: var(--sky-mute); }
+.foot__nav { display: flex; gap: clamp(2rem, 6vw, 6rem); }
+.foot__head { font: 400 1.125rem/1.2 var(--serif); margin-bottom: 1rem; }
+.foot__nav li + li { margin-top: .5rem; }
+.foot__nav a { color: var(--sky-mute); text-decoration-color: transparent; }
+.foot__nav a:hover { color: #fff; text-decoration-color: currentColor; }
+.foot :focus-visible { outline-color: var(--ink); }
+.foot__base {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .5rem 2rem;
+  margin-top: clamp(.5rem, 3vh, 2rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(248, 245, 239, .34);
+  font: 400 .6875rem/1.7 var(--mono);
+}
+.foot__base > div { max-width: 62rem; }
+/* the top of the picture dissolves into the field, which is its own colour */
+.foot__art {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-height: 115svh;            /* very wide, short windows: trim sky and foreground, keep rider and Sphinx */
+  object-fit: cover;
+  object-position: 50% 25%;
+  margin-top: calc(-1 * var(--lap));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%);
+  mask-image: linear-gradient(to bottom, transparent, #000 13%);
 }
 
 /* ---------- phones ---------- */
@@ -400,6 +450,10 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
   .plate--tall .plate__screen { max-width: 16rem; }
   .band { grid-template-columns: 1fr; }
   .contact li, .experience li { grid-template-columns: 1fr; gap: .1rem; }
+  .foot__sky { grid-template-columns: 1fr; gap: 2.25rem; }
+  .foot__nav { gap: 2rem; }
+  .foot__nav > div { flex: 1; }
+  .foot__nav > div:first-child { flex: 1.6; }   /* the project names are the long ones */
 }
 
 @media (prefers-reduced-motion: reduce) {

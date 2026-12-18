@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-renders every image in assets/ from the source files in the repo root.
 #   bash tools/render-assets.sh            # writes into assets/
-#   OUT=/some/dir bash tools/render-assets.sh [hero|details|portrait|posters ...]
+#   OUT=/some/dir bash tools/render-assets.sh [hero|details|portrait|posters|foot ...]
 # Needs uv and ffmpeg. Output is deterministic.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +11,7 @@ FFMPEG="${FFMPEG:-$(command -v ffmpeg || echo /opt/homebrew/bin/ffmpeg)}"
 DUO=(uv run tools/duotone.py)
 PAINTING="David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg"
 MASK="tools/napoleon-figure-mask.png"   # hand-traced horse + rider, source coordinates
-if [ $# -eq 0 ]; then WHAT=(hero details portrait posters); else WHAT=("$@"); fi
+if [ $# -eq 0 ]; then WHAT=(hero details portrait posters foot); else WHAT=("$@"); fi
 want() { local w; for w in "${WHAT[@]}"; do [ "$w" = "$1" ] && return 0; done; return 1; }
 
 mkdir -p "$OUT/img" "$OUT/posters"
@@ -90,6 +90,11 @@ if want posters; then
   poster unitree-g1-web-control                100.24 --invert --auto-levels 45,99.5
   poster unitree-go2-inside-building-inspection 62.99 --levels 0.2,0.95 --gamma 0.8 --contrast 0.5
   poster isaac-l2f-figure-eight                  6.50 --auto-levels 35,99.5
+fi
+
+if want foot; then
+  # The footer painting (Gérôme), in colour. Prints the top-edge colour: --sky in site.css.
+  uv run tools/sky-foot.py . "$OUT/img"
 fi
 
 cat > "$OUT/palette.json" <<'JSON'
