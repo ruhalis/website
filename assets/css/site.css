@@ -558,14 +558,13 @@ a:hover { color: #fff; text-decoration-color: var(--ink); }
     height: calc(78vw + 7rem);
   }
   .hero__name { font-size: clamp(3rem, 15vw, 4.2rem); }
-  .credit { position: static; margin-top: 1.75rem; }
+  /* phones carry no small print: neither the caption under the rider nor the credits under the picture */
+  .credit, .foot__base { display: none; }
   .contact li { grid-template-columns: 1fr; gap: .1rem; }
   .foot__sky { grid-template-columns: 1fr; gap: 2.25rem; }
   .foot__nav { gap: 2rem; }
   .foot__nav > div { flex: 1; }
   .foot__nav > div:first-child { flex: 1.6; }   /* the project names are the long ones */
-  /* the picture is too small here to carry seven lines: the credits go under it, on navy */
-  .foot__base { grid-area: 3 / 1; padding: 1.25rem var(--side) 2rem; background: var(--coat); color: var(--mute); }
 }
 
 @media (prefers-reduced-motion: reduce) {
